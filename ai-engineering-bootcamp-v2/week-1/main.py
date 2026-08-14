@@ -103,7 +103,8 @@ def build_grounding_prompt(question: str, chunks: list[dict]) -> str:
         "- Cite the source document_id in square brackets after each fact you use, "
         'e.g. "Remote work is capped at three days per week [doc1_handbook]."\n'
         "- If the context does not contain enough information to answer, say so "
-        "explicitly instead of guessing.\n\n"
+        "explicitly instead of guessing, and do not include any citations in that "
+        "case — a refusal has no facts to attribute.\n\n"
         f"Context:\n{context}\n\n"
         f"Question: {question}"
     )
