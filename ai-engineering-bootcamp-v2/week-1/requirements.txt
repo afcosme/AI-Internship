@@ -1,7 +1,10 @@
 fastapi[standard]
 httpx
+mcp[cli]==1.29.0
 langchain-text-splitters
 openai
 pinecone
 python-dotenv
 streamlit
+google-adk
+google-genai
