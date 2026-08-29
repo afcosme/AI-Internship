@@ -175,11 +175,15 @@ with tab_fix_a:
         st.code(bot.HARDENED_PROMPT, language="text")
 
     st.divider()
+    st.caption("The before/after results below come from the committed `cache/` — no API "
+               "call needed. *Regenerate* re-runs the 20 prompts against the live OpenAI API "
+               "from the server; that needs `OPENAI_API_KEY` and reliable outbound networking "
+               "(often unavailable on a free Render instance — run `python cli.py --fix-a` locally instead).")
     model = st.text_input("OpenAI model", value=bot.DEFAULT_MODEL)
     key_ok = bot.has_api_key()
     if not key_ok:
-        st.info("No `OPENAI_API_KEY` found in `Evals/.env`. "
-                "Add it to enable regeneration — cached runs (if any) still load below.")
+        st.info("No `OPENAI_API_KEY` in the environment — regeneration is disabled. "
+                "Cached results still load below.")
 
     col_a, col_b = st.columns(2)
     with col_a:
@@ -190,10 +194,17 @@ with tab_fix_a:
 
     def _regen(variant: str):
         bar = st.progress(0.0, text=f"generating ({variant})…")
-        bot.generate_all(variant, model=model, force=True,
-                         progress=lambda i, n, tid: bar.progress(i / n, text=f"{variant}: {tid} ({i}/{n})"))
-        bar.empty()
-        score.clear()
+        try:
+            bot.generate_all(
+                variant, model=model, force=True,
+                progress=lambda i, n, tid: bar.progress(i / n, text=f"{variant}: {tid} ({i}/{n})"),
+            )
+            score.clear()
+        except Exception as e:  # noqa: BLE001 - surface any failure in the UI, don't crash the tab
+            st.error(f"Regeneration failed — {type(e).__name__}: {e}")
+            st.caption("The cached results below are unaffected.")
+        finally:
+            bar.empty()
 
     if run_base:
         _regen("baseline")

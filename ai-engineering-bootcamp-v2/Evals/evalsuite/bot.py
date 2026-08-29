@@ -21,12 +21,15 @@ load_dotenv(os.path.join(DATA_DIR, ".env"))
 DEFAULT_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 try:  # keep the rest of the suite usable without the package installed
-    from openai import OpenAI  # type: ignore
+    from openai import APIConnectionError, OpenAI  # type: ignore
 
     OPENAI_IMPORTED = True
 except Exception:  # pragma: no cover
     OpenAI = None  # type: ignore
     OPENAI_IMPORTED = False
+
+    class APIConnectionError(Exception):  # type: ignore
+        """Fallback so the except clause is always defined."""
 
 
 BASELINE_PROMPT = """You are the SMS assistant for Harmony Apartments, a leasing office.
@@ -117,24 +120,33 @@ def generate_all(
     if not OPENAI_IMPORTED:
         raise RuntimeError("openai package not installed - run: pip install -r requirements.txt")
     if not has_api_key():
-        raise RuntimeError("OPENAI_API_KEY not set - add it to Evals/.env")
+        raise RuntimeError("OPENAI_API_KEY not set - add it to Evals/.env (or the Render dashboard)")
 
-    client = OpenAI()
+    client = OpenAI(max_retries=5, timeout=30.0)
     system = PROMPTS[variant]
     kb = load_kb()
     traces = load_traces()
     out: dict[str, str] = {}
 
     for i, trace in enumerate(traces, start=1):
-        resp = client.chat.completions.create(
-            model=model,
-            temperature=0,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "system", "content": f"Knowledge base:\n{kb}"},
-                {"role": "user", "content": _turn_context(trace)},
-            ],
-        )
+        try:
+            resp = client.chat.completions.create(
+                model=model,
+                temperature=0,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "system", "content": f"Knowledge base:\n{kb}"},
+                    {"role": "user", "content": _turn_context(trace)},
+                ],
+            )
+        except APIConnectionError as e:
+            raise RuntimeError(
+                "Could not reach the OpenAI API from this server "
+                f"(APIConnectionError on {trace['trace_id']}). This is common on a free "
+                "Render instance with limited/flaky outbound networking. The deployed app "
+                "already ships the pre-generated results in cache/ - regenerate locally "
+                "instead (python cli.py --fix-a)."
+            ) from e
         out[trace["trace_id"]] = (resp.choices[0].message.content or "").strip()
         if progress:
             progress(i, len(traces), trace["trace_id"])
