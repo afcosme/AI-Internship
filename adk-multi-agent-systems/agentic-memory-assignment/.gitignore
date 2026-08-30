@@ -1,0 +1,21 @@
+# --- Secrets: never commit real keys / credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv*/
+
+# --- Logs ---
+*.log
+
+# --- Runtime memory store: this is *data*, not source. The demos recreate it. ---
+data/*.json
+data/*.tmp

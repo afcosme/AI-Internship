@@ -1,0 +1,17 @@
+# --- Secrets: never commit real keys / credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv*/
+
+# --- Local data / logs ---
+*.log

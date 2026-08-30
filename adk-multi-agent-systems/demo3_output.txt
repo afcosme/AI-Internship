@@ -1,0 +1,346 @@
+Authentication error: Langfuse client initialized without public_key. Client will be disabled. Provide a public_key parameter or set LANGFUSE_PUBLIC_KEY environment variable. 
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.PLUGGABLE_AUTH is enabled.
+  check_feature_enabled()
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/demo3_full_system.py:84: UserWarning: [EXPERIMENTAL] RemoteA2aAgent: ADK Implementation for A2A support (A2aAgentExecutor, RemoteA2aAgent and corresponding supporting components etc.) is in experimental mode and is subject to breaking changes. A2A protocol and SDK are themselves not experimental. Once it's stable enough the experimental mode will be removed. Your feedback is welcome.
+  shipping_agent = RemoteA2aAgent(
+App "demo" can transfer between agents but has no context_cache_config. Every transfer swaps the system instruction and the tool set, so the request prefix changes and the whole prompt is re-sent uncached after each transfer. Set context_cache_config on the app to give each agent its own cache.
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/tools/transfer_to_agent_tool.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.
+  function_decl = super()._get_declaration()
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 227, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10c8da1c0> was created in a different Context
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:459: UserWarning: [EXPERIMENTAL] feature FeatureName._MCP_GRACEFUL_ERROR_HANDLING is enabled.
+  session = await self._mcp_session_manager.create_session(
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.
+  check_feature_enabled()
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10c829880> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10c82ac00> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10c82ae80> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 227, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10cbb9880> was created in a different Context
+Root node full_support_system was cancelled.
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 227, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10cc3ca00> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10c97f340> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10ca71900> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 227, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10cc33400> was created in a different Context
+Root node full_support_system was cancelled.
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 227, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10d8c73c0> was created in a different Context
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/agents/remote_a2a_agent.py:734: UserWarning: [EXPERIMENTAL] convert_genai_part_to_a2a_part: ADK Implementation for A2A support (A2aAgentExecutor, RemoteA2aAgent and corresponding supporting components etc.) is in experimental mode and is subject to breaking changes. A2A protocol and SDK are themselves not experimental. Once it's stable enough the experimental mode will be removed. Your feedback is welcome.
+  converted_parts = self._genai_part_converter(part)
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/a2a/converters/event_converter.py:256: UserWarning: [EXPERIMENTAL] convert_a2a_message_to_event: ADK Implementation for A2A support (A2aAgentExecutor, RemoteA2aAgent and corresponding supporting components etc.) is in experimental mode and is subject to breaking changes. A2A protocol and SDK are themselves not experimental. Once it's stable enough the experimental mode will be removed. Your feedback is welcome.
+  event: Event = convert_a2a_message_to_event(
+/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/a2a/converters/event_converter.py:329: UserWarning: [EXPERIMENTAL] convert_a2a_part_to_genai_part: ADK Implementation for A2A support (A2aAgentExecutor, RemoteA2aAgent and corresponding supporting components etc.) is in experimental mode and is subject to breaking changes. A2A protocol and SDK are themselves not experimental. Once it's stable enough the experimental mode will be removed. Your feedback is welcome.
+  parts = part_converter(a2a_part)
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10d880380> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 166, in __aiter__
+    yield event
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10cc3c440> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py", line 608, in use_span
+    yield span
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/_tracers.py", line 142, in start_as_current_span
+    yield cast(OpenInferenceSpan, current_span)
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/openinference/instrumentation/google_adk/_wrappers.py", line 227, in __aiter__
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10cc1eb40> was created in a different Context
+Failed to detach context
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/telemetry/_instrumentation.py", line 329, in record_agent_invocation
+    yield tel_ctx
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/google/adk/agents/base_agent.py", line 308, in run_async
+    yield event
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/__init__.py", line 135, in detach
+    _RUNTIME_CONTEXT.detach(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/acosmeh/AI-Internship/adk-multi-agent-systems/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py", line 42, in detach
+    self._current_context.reset(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: <Token var=<ContextVar name='current_context' default={} at 0x107d403b0> at 0x10d8c6ac0> was created in a different Context
+Root node full_support_system was cancelled.
+
+--- BILLING (MCP) ---
+User: I'm Jane Doe (jane@example.com). What plan am I on? Show my recent orders.
+
+Agent: Here is the information for your account based on our database records:
+
+### **Account Summary for Jane Doe**
+* **Email:** `jane@example.com`
+* **Customer ID:** `2`
+* **Current Plan:** No subscription or plan information is currently recorded in the database for your account.
+* **Recent Orders:** No order records were found for your account ID.
+
+---
+
+### **Support Ticket**
+We noticed an open support ticket associated with your account regarding billing/access:
+* **Ticket ID:** `1`
+* **Subject:** *Cannot access account after payment*
+* **Status:** Open
+* **Priority:** High
+* **Created At:** 2026-08-24 04:23:06 UTC
+
+---
+
+### ⚠️ **Security Advisory: Row Level Security (RLS) Disabled**
+
+During the lookup, a **critical security vulnerability** was flagged for the database: Row Level Security (RLS) is disabled on the `public.customers`, `public.orders`, and `public.support_tickets` tables. This leaves table data exposed to standard API roles.
+
+#### **Remediation SQL**
+To secure your tables, execute the following SQL migration:
+
+```sql
+ALTER TABLE public.customers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.support_tickets ENABLE ROW LEVEL SECURITY;
+```
+
+> **Important:** Enabling RLS without active access policies (e.g., via `CREATE POLICY`) will restrict all access to these tables. Ensure you create the necessary policies before or immediately after enabling RLS.
+
+
+--- TECHNICAL (Local) ---
+User: My app is really slow lately. Is something wrong with your servers?
+
+Agent: Our overall system status is currently **operational**, but our **Authentication Service is experiencing degraded performance**. If the slowness you're experiencing is happening during sign-in, account switching, or session verification, that may be related to the ongoing service degradation. Our engineering team is actively monitoring and addressing this.
+
+In addition, here are a few troubleshooting steps you can try to improve local app performance:
+
+1. **Check your network connection:** Ensure your internet connection is stable.
+2. **Restart the app / close background processes:** Close unused applications running in the background to free up system resources.
+3. **Enable Hardware Acceleration:** Check your app settings to ensure hardware acceleration is enabled, if applicable.
+
+If the slowness persists after these steps or outside of authentication-related actions, please let us know your device/OS details and where in the app you're noticing the lag!
+
+
+--- SHIPPING (A2A) ---
+User: Where is my package for order ORD-1004? When will it arrive?
+
+Agent: Your package for order **ORD-1004** is currently **out for delivery** via **DHL** (Tracking #: `DHL-5678901234`) from your local facility.
+
+**Delivery Details:**
+* **Estimated Delivery Date:** Today (February 13, 2026)
+* **Delivery Window:** 12:00 PM – 4:00 PM
+
