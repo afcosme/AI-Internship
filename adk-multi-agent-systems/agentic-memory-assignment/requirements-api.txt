@@ -1,0 +1,4 @@
+# Slim dependency set for the deployed HTTP API (memory_api.py).
+# The store + write gate are pure stdlib, so this is all Render needs.
+fastapi>=0.110.0
+uvicorn[standard]>=0.30.0

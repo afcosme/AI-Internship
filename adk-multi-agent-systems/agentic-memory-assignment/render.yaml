@@ -1,0 +1,31 @@
+# Render Blueprint for the durable-memory API — deploy as its OWN web service.
+#
+# This monorepo's ROOT already has a render.yaml (the TRACE eval app), and
+# Render only auto-reads the root one. So create this service by hand in the
+# dashboard (New + -> Web Service) using the settings below, or move/merge
+# this file to the repo root if you'd rather use Blueprints.
+#
+# The persistent disk is what makes "survives restart" true. Render disks
+# require the Starter instance type or higher — the Free plan has an
+# ephemeral filesystem that is wiped on every deploy and on spin-down.
+services:
+  - type: web
+    name: adk-capstone-memory
+    runtime: python
+    plan: starter                     # needed for the disk; use "free" only without a disk
+    rootDir: adk-multi-agent-systems/agentic-memory-assignment
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn memory_api:app --host 0.0.0.0 --port $PORT
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: MEMORY_STORE_PATH
+        value: /var/data/memory_store.json
+      - key: PUBLIC_BASE_URL          # optional: makes the landing page show real curl commands
+        sync: false
+    disk:
+      name: memory-data
+      mountPath: /var/data
+      sizeGB: 1

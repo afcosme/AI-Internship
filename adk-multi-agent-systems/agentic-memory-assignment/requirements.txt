@@ -1,0 +1,10 @@
+# Core store + CLI + gate need only the standard library.
+# These are for the agent loop, the Streamlit demo, and the deployed API.
+python-dotenv>=1.0.0
+streamlit>=1.35.0
+fastapi>=0.110.0
+uvicorn>=0.30.0
+
+# Agent loop (same stack as the capstone). Optional for offline demos.
+google-adk>=1.0.0
+google-genai>=1.0.0

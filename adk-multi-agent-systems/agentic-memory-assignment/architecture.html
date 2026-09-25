@@ -1,0 +1,585 @@
+<title>Agentic Memory Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,560&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ground:#f6f7f9;  --surface:#ffffff;  --surface-sunk:#eceef3;
+    --ink:#1b2130;     --ink-soft:#5b6474; --rule:#dbe0e8;
+    --accent:#3b53a4;  --read:#3b53a4;     --write:#946417;
+    --pass:#2f7d5d;    --block:#b3402f;
+    --shadow: 0 1px 2px rgba(20,25,40,.05), 0 14px 34px -18px rgba(20,25,40,.20);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:#0f1218;  --surface:#161a22;  --surface-sunk:#1e232d;
+      --ink:#e7e9f0;     --ink-soft:#98a1b2; --rule:#2a313d;
+      --accent:#8ea3ee;  --read:#8ea3ee;     --write:#d8ab61;
+      --pass:#6cc59b;    --block:#e58a78;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 18px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0f1218;  --surface:#161a22;  --surface-sunk:#1e232d;
+    --ink:#e7e9f0;     --ink-soft:#98a1b2; --rule:#2a313d;
+    --accent:#8ea3ee;  --read:#8ea3ee;     --write:#d8ab61;
+    --pass:#6cc59b;    --block:#e58a78;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 18px 40px -20px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.1rem, 4vw, 3rem) 6rem; }
+  .col  { max-width: 720px; }
+  .col.center { margin-inline: auto; }
+
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-optical-sizing: auto; text-wrap: balance; font-weight: 560; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2rem, 4.6vw, 2.9rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 3vw, 1.95rem); margin-top: 0.2em; }
+  h3 { font-size: 1.16rem; font-weight: 560; }
+  p  { margin: 0 0 1.05rem; }
+  a  { color: var(--accent); text-underline-offset: 2px; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.9rem;
+  }
+  section { margin-top: clamp(3.2rem, 7vw, 5.2rem); }
+  section > .eyebrow + h2 { margin-top: 0; }
+
+  .lede { font-size: 1.16rem; color: var(--ink-soft); }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+    color: var(--ink-soft); margin-top: 1.6rem;
+    padding-top: 1.2rem; border-top: 1px solid var(--rule);
+  }
+  .meta b { color: var(--ink); font-weight: 500; }
+
+  code, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.9em; }
+  p code, li code, td code { background: var(--surface-sunk); padding: 0.1em 0.38em; border-radius: 4px; }
+
+  .tag {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em;
+    padding: 0.15em 0.5em; border-radius: 5px; border: 1px solid;
+    white-space: nowrap; vertical-align: baseline;
+  }
+  .tag.pass  { color: var(--pass);  border-color: color-mix(in srgb, var(--pass) 45%, transparent);  background: color-mix(in srgb, var(--pass) 10%, transparent); }
+  .tag.block { color: var(--block); border-color: color-mix(in srgb, var(--block) 45%, transparent); background: color-mix(in srgb, var(--block) 10%, transparent); }
+  .tag.read  { color: var(--read);  border-color: color-mix(in srgb, var(--read) 45%, transparent);  background: color-mix(in srgb, var(--read) 10%, transparent); }
+  .tag.write { color: var(--write); border-color: color-mix(in srgb, var(--write) 45%, transparent); background: color-mix(in srgb, var(--write) 12%, transparent); }
+
+  /* ---- diagram ---- */
+  .fig { margin: 0; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.9rem; max-width: 60ch; }
+  .diagram text { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; fill: var(--ink); }
+  .diagram .b { font-weight: 500; }
+  .diagram .eyebrow-t { fill: var(--ink-soft); font-size: 10px; letter-spacing: 0.14em; }
+  .diagram .lbl { fill: var(--ink-soft); font-size: 10.5px; }
+  .diagram rect { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+  .diagram .band { fill: var(--surface-sunk); }
+  .diagram .gate { fill: color-mix(in srgb, var(--write) 12%, var(--surface)); stroke: var(--write); }
+  .diagram .chip { fill: var(--surface); stroke: var(--ink-soft); stroke-dasharray: 4 3; }
+  .diagram line, .diagram polyline { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; }
+  .diagram .read  { stroke: var(--read); }
+  .diagram .write { stroke: var(--write); }
+  .diagram .dash  { stroke-dasharray: 4 3; }
+  .diagram text.read  { fill: var(--read);  stroke: none; }
+  .diagram text.write { fill: var(--write); stroke: none; }
+
+  /* ---- component cards ---- */
+  .components { display: grid; grid-template-columns: repeat(auto-fit, minmax(288px, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.2rem 1.25rem 1.3rem; box-shadow: var(--shadow); }
+  .card h3 { margin-bottom: 0.15rem; }
+  .card .path { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--ink-soft); margin-bottom: 0.7rem; }
+  .card p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+  .card ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--ink-soft); }
+  .card li { margin: 0.2rem 0; }
+  .card li code { font-size: 0.86em; }
+  .layer-k { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+  /* ---- json ---- */
+  .code-wrap { margin-top: 1.4rem; background: var(--surface-sunk); border: 1px solid var(--rule); border-radius: 12px; overflow-x: auto; }
+  pre.json { margin: 0; padding: 1.2rem 1.35rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; line-height: 1.75; color: var(--ink); }
+  pre.json .k { color: var(--accent); }
+  pre.json .s { color: var(--ink); }
+  pre.json .n { color: var(--pass); }
+  pre.json .c { color: var(--write); font-style: italic; }
+
+  /* ---- tables ---- */
+  .tbl-wrap { overflow-x: auto; margin-top: 1.4rem; border: 1px solid var(--rule); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.6rem 0.9rem; border-top: 1px solid var(--rule); vertical-align: top; }
+  thead th { border-top: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); background: var(--surface-sunk); }
+  td:first-child { font-family: 'IBM Plex Mono', monospace; font-size: 0.84rem; color: var(--ink); white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; }
+
+  /* ---- gate checklist ---- */
+  .rules { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+  .rules li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.65rem; align-items: baseline; background: var(--surface); border: 1px solid var(--rule); border-radius: 9px; padding: 0.7rem 0.9rem; font-size: 0.94rem; }
+  .rules li::before { content: "✓"; color: var(--pass); font-weight: 700; }
+  .rules li.no::before { content: "✕"; color: var(--block); }
+  .rules b { font-weight: 600; }
+
+  /* ---- end to end ---- */
+  .sessions { display: grid; gap: 1.4rem; margin-top: 1.6rem; }
+  .session { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .session > header { padding: 0.85rem 1.3rem; border-bottom: 1px solid var(--rule); background: var(--surface-sunk); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .session > header b { color: var(--ink); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.5rem; }
+  .steps { margin: 0; padding: 1.3rem; display: grid; gap: 1rem; counter-reset: s; }
+  .step { display: grid; grid-template-columns: 2rem 1fr; gap: 0.9rem; }
+  .step-n { counter-increment: s; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 500; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; color: var(--ink-soft); }
+  .step-n::before { content: counter(s); }
+  .step p { margin: 0; font-size: 0.95rem; }
+  .step p + p { margin-top: 0.35rem; }
+  .step .q { display: block; margin: 0.4rem 0; padding: 0.55rem 0.85rem; border-left: 3px solid var(--accent); background: var(--surface-sunk); font-size: 0.92rem; border-radius: 0 6px 6px 0; }
+  .step .say { color: var(--ink); }
+  .mini { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; background: var(--surface-sunk); border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 0.9rem; white-space: pre-wrap; margin: 0.45rem 0 0; overflow-x: auto; color: var(--ink); }
+
+  .callout { margin: 1.5rem 0 0; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-left: 3px solid var(--write); border-radius: 0 10px 10px 0; background: var(--surface); font-size: 0.95rem; }
+
+  hr.rule { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+  ul.plain { padding-left: 1.15rem; }
+  ul.plain li { margin: 0.35rem 0; }
+
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .step { grid-template-columns: 1.7rem 1fr; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="col center">
+    <p class="eyebrow">ADK capstone · Week&nbsp;5 memory assignment (Path&nbsp;A)</p>
+    <h1>Agentic Memory Architecture</h1>
+    <p class="lede">A durable JSON memory store bolted onto the multi‑agent support capstone, so the agent recalls
+    stable facts about a user across sessions, processes, and redeploys — without the user repeating themselves.</p>
+    <div class="meta">
+      <span>capstone: <b>adk-multi-agent-systems</b></span>
+      <span>folder: <b>agentic-memory-assignment/</b></span>
+      <span>store: <b>one JSON file on disk</b></span>
+      <span>ops: <b>get · replace · list</b></span>
+    </div>
+  </header>
+
+  <section class="col center">
+    <p class="eyebrow">Why it exists</p>
+    <h2>The problem in one paragraph</h2>
+    <p>An LLM agent has no memory of its own. Each run starts blank; the conversation lives in RAM and is gone
+    when the process exits. To remember a user's name or their preferred answer format tomorrow, something has to
+    <em>write those facts to disk</em> and <em>read them back</em> at the start of the next run. The interesting
+    engineering is not the file — it is deciding <b>what deserves to be written</b> (a stable preference, not a
+    passing detail), proving it <b>survives a restart</b>, and feeding it back into the prompt so the agent
+    behaves as if it remembered.</p>
+  </section>
+
+  <section>
+    <div class="col"><p class="eyebrow">How the pieces fit</p><h2>Technical architecture</h2>
+    <p>One turn flows top‑to‑bottom: an entry point calls the agent loop, the loop <span class="tag read">reads</span>
+    memory <em>before</em> the model runs and <span class="tag write">writes</span> memory <em>after</em> — but only
+    through the gate. The store is the single thing that carries knowledge between runs.</p></div>
+
+    <figure class="fig">
+      <svg class="diagram" viewBox="0 0 860 590" role="img" aria-label="Layered architecture: entry points call MemoryAgentSession.send(), which loads relevant memory before the model turn and proposes writes after; proposed writes pass through write_gate before JsonMemoryStore persists them to memory_store.json and an append-only audit log. CLAUDE.md and AGENTS.md hold the gate's rules.">
+        <defs>
+          <marker id="ah-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/></marker>
+          <marker id="ah-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--read)"/></marker>
+          <marker id="ah-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--write)"/></marker>
+        </defs>
+
+        <!-- band 1: entry points -->
+        <text class="eyebrow-t" x="430" y="22" text-anchor="middle">ENTRY POINTS</text>
+        <rect x="24" y="30" width="812" height="40" rx="8"/>
+        <text x="430" y="55" text-anchor="middle">memory_cli.py · streamlit_memory_demo.py · memory_api.py · memory_agent.py</text>
+
+        <line x1="430" y1="70" x2="430" y2="92" marker-end="url(#ah-n)"/>
+        <text class="lbl" x="438" y="86">one turn / one call</text>
+
+        <!-- band 2: agent loop -->
+        <rect class="band" x="24" y="94" width="812" height="190" rx="10"/>
+        <text class="eyebrow-t" x="40" y="114">AGENT LOOP — MemoryAgentSession.send()</text>
+
+        <rect x="44"  y="132" width="232" height="132" rx="8"/>
+        <rect x="314" y="132" width="270" height="132" rx="8"/>
+        <rect x="620" y="132" width="196" height="132" rx="8"/>
+
+        <line x1="276" y1="198" x2="314" y2="198" marker-end="url(#ah-n)"/>
+        <line x1="584" y1="198" x2="620" y2="198" marker-end="url(#ah-n)"/>
+
+        <text class="b" x="56"  y="158">① LOAD</text>
+        <text class="lbl" x="56" y="178">build_instruction()</text>
+        <text class="lbl" x="56" y="194">relevant_memory_block()</text>
+        <text class="lbl" x="56" y="210">scores this user's memories</text>
+        <text class="lbl" x="56" y="226">→ pasted into instruction</text>
+
+        <text class="b" x="326" y="158">② MODEL TURN</text>
+        <text class="lbl" x="326" y="178">ADK Agent · gemini-3.6-flash</text>
+        <text class="lbl" x="326" y="194">tools: lookup_invoice, …</text>
+        <text class="lbl" x="326" y="210">fresh Runner + InMemory</text>
+        <text class="lbl" x="326" y="226">session (no history reuse)</text>
+
+        <text class="b" x="632" y="158">③ REFLECT</text>
+        <text class="lbl" x="632" y="178">propose_memory_writes()</text>
+        <text class="lbl" x="632" y="194">≤ 3 candidates</text>
+        <text class="lbl" x="632" y="210">LLM if API key,</text>
+        <text class="lbl" x="632" y="226">else regex heuristics</text>
+
+        <!-- read path -->
+        <polyline class="read" points="44,432 13,432 13,198 44,198" marker-end="url(#ah-r)"/>
+        <text class="read" x="9" y="316" text-anchor="middle" transform="rotate(-90 9 316)" font-size="10.5">read — before the model runs</text>
+
+        <!-- write path -->
+        <polyline class="write" points="718,264 718,300 430,300 430,328" marker-end="url(#ah-w)"/>
+        <text class="write" x="430" y="294" text-anchor="middle" font-size="10.5">proposed writes</text>
+
+        <!-- gate -->
+        <rect class="gate" x="300" y="328" width="260" height="54" rx="8"/>
+        <text class="b" x="430" y="350" text-anchor="middle">WRITE GATE</text>
+        <text class="lbl" x="430" y="367" text-anchor="middle">write_gate.passes_write_gate()</text>
+
+        <line class="write" x1="430" y1="382" x2="430" y2="426" marker-end="url(#ah-w)"/>
+        <text class="lbl" x="438" y="408">accepted only</text>
+
+        <!-- governance chip -->
+        <rect class="chip" x="620" y="328" width="196" height="54" rx="8"/>
+        <text x="718" y="350" text-anchor="middle" font-size="11">CLAUDE.md / AGENTS.md</text>
+        <text class="lbl" x="718" y="367" text-anchor="middle">rules kept above compaction</text>
+        <line class="dash" x1="620" y1="355" x2="562" y2="355"/>
+
+        <!-- band 3: persistence -->
+        <rect class="band" x="24" y="426" width="812" height="122" rx="10"/>
+        <text class="eyebrow-t" x="40" y="446">PERSISTENCE — JsonMemoryStore · atomic write (temp file + os.replace)</text>
+
+        <rect x="44"  y="458" width="372" height="76" rx="8"/>
+        <rect x="452" y="458" width="364" height="76" rx="8"/>
+        <text class="b" x="58" y="482">data/memory_store.json</text>
+        <text class="lbl" x="58" y="500">users[user_id][key] → record</text>
+        <text class="lbl" x="58" y="516">{ value, kind, confidence,</text>
+        <text class="lbl" x="58" y="529">&nbsp;&nbsp;source, updated_at }</text>
+        <text class="b" x="466" y="482">audit[]</text>
+        <text class="lbl" x="466" y="500">append-only, capped at 500</text>
+        <text class="lbl" x="466" y="516">every write and delete</text>
+
+        <!-- legend -->
+        <line class="read"  x1="250" y1="566" x2="280" y2="566" marker-end="url(#ah-r)"/>
+        <text class="read"  x="288" y="570" font-size="10.5">read path — memory loaded before the model runs</text>
+        <line class="write" x1="250" y1="582" x2="280" y2="582" marker-end="url(#ah-w)"/>
+        <text class="write" x="288" y="586" font-size="10.5">write path — candidates saved after the turn, gate-filtered</text>
+      </svg>
+      <figcaption>The mechanism the design turns on: memory is <b>read into the prompt before</b> the model runs and
+      <b>written after</b>, and every write is forced through <code>write_gate</code> before it can touch disk. Remove
+      the gate and raw tool output or task‑local scratch would pollute the store.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="col"><p class="eyebrow">What each part does</p><h2>Components</h2>
+    <p>Four layers. Interfaces at the top are interchangeable; everything below them is shared.</p></div>
+
+    <div class="components">
+
+      <article class="card">
+        <span class="layer-k">Persistence</span>
+        <h3>JsonMemoryStore</h3>
+        <p class="path">memory_store.py</p>
+        <p>The durable store. Stdlib only, so any fresh process can read what an old one wrote. Namespaced per
+        <code>user_id</code>; last write wins on a key.</p>
+        <ul>
+          <li><code>memory_get(user_id, key)</code> → the value (or full record, or <code>None</code>)</li>
+          <li><code>memory_list(user_id)</code> → <code>{key: record}</code> for that user</li>
+          <li><code>memory_replace(user_id, key, value, kind, confidence, source)</code> → upsert + audit entry</li>
+          <li><code>forget()</code>, <code>audit_tail(n)</code></li>
+          <li><b>Atomic write:</b> dump to a temp file, then <code>os.replace()</code> — a crash can't leave a half file</li>
+          <li>Path: <code>data/memory_store.json</code>, or <code>MEMORY_STORE_PATH</code></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="layer-k">Policy</span>
+        <h3>The write gate</h3>
+        <p class="path">write_gate.py</p>
+        <p>The only door to disk. Decides whether a candidate is a <em>stable preference</em> or a
+        <em>durable project fact</em> — and rejects everything else with a reason.</p>
+        <ul>
+          <li><code>MemoryCandidate(key, value, kind, confidence)</code></li>
+          <li><code>passes_write_gate(candidate)</code> → <code>(ok, reason)</code></li>
+          <li><code>filter_candidates(list, limit=3)</code> → <code>(accepted, rejected)</code>; also enforces the ≤3‑per‑turn cap</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="layer-k">Agent loop</span>
+        <h3>MemoryAgentSession</h3>
+        <p class="path">memory_agent.py</p>
+        <p>Wraps one conversation and runs the five‑step turn. Builds a <b>fresh</b> ADK <code>Runner</code> +
+        <code>InMemorySessionService</code> every turn, so nothing carries over in memory.</p>
+        <ul>
+          <li><code>relevant_memory_block()</code> — scores memories by word overlap with the message; preferences get a floor so tone/format always apply</li>
+          <li><code>propose_memory_writes()</code> — Gemini extractor with <code>GOOGLE_API_KEY</code>, regex heuristics without</li>
+          <li><code>apply_memory_writes()</code> — gate, then <code>memory_replace(source="agent")</code></li>
+          <li><code>.send(message)</code> → <code>{response, memory_used, proposed, accepted, rejected}</code></li>
+          <li>Reuses the capstone tools: <code>lookup_invoice</code>, <code>search_knowledge_base</code>, <code>check_system_status</code></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="layer-k">Interface</span>
+        <h3>CLI</h3>
+        <p class="path">memory_cli.py</p>
+        <p>Command-line access to the same three operations.</p>
+        <ul>
+          <li><code>set</code> (gated unless <code>--force</code>), <code>get</code>, <code>list</code>, <code>forget</code>, <code>audit</code></li>
+          <li><code>prove</code> — writes in this process, then shells out to a <b>new</b> Python process to read it back: the restart proof</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="layer-k">Interface · deploy</span>
+        <h3>HTTP API</h3>
+        <p class="path">memory_api.py · render.yaml</p>
+        <p>FastAPI wrapper so a stranger can hit a public HTTPS URL.</p>
+        <ul>
+          <li><code>GET /memory/{user_id}</code> · <code>GET /memory/{user_id}/{key}</code></li>
+          <li><code>POST /memory/{user_id}</code> (gated) · <code>DELETE /memory/{user_id}/{key}</code></li>
+          <li>Render blueprint mounts a 1&nbsp;GB persistent disk at <code>/var/data</code> and points <code>MEMORY_STORE_PATH</code> there, so the file survives redeploys</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="layer-k">Interface</span>
+        <h3>Streamlit recall demo</h3>
+        <p class="path">streamlit_memory_demo.py</p>
+        <ul>
+          <li><b>💾 Save preference</b> → <code>passes_write_gate</code> → <code>memory_replace(source="streamlit")</code></li>
+          <li><b>🆕 New session recall</b> → deletes every in-memory chat key from <code>st.session_state</code>, builds a new <code>MemoryAgentSession</code>, and shows the recalled memory: the injected block, a table, raw JSON</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="layer-k">Governance</span>
+        <h3>CLAUDE.md / AGENTS.md</h3>
+        <p class="path">CLAUDE.md · AGENTS.md</p>
+        <p>The non‑negotiable rules — persist only stable preferences and project facts, never raw tool output,
+        at most 3 writes per turn, load memory before every turn. Kept in files so they are re‑loaded every turn
+        and survive context <em>compaction</em> (the summarisation that drops old chat messages in a long session).</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="col"><p class="eyebrow">What the store looks like</p><h2>The memory file</h2>
+    <p>One JSON object. <code>users</code> is the namespace — <code>users[user_id][key]</code> resolves to a record.
+    <code>audit</code> is an append‑only paper trail. Keys come out sorted because the store writes with
+    <code>sort_keys=True</code>. Real output, trimmed to two memories and two audit rows:</p></div>
+
+    <div class="code-wrap">
+<pre class="json"><span class="c">// data/memory_store.json — written by memory_replace(), read by memory_list()</span>
+{
+  <span class="k">"audit"</span>: [                          <span class="c">// append-only; every write and delete, capped at 500</span>
+    {
+      <span class="k">"key"</span>: <span class="s">"preferred_name"</span>,
+      <span class="k">"op"</span>: <span class="s">"replace"</span>,
+      <span class="k">"source"</span>: <span class="s">"agent"</span>,           <span class="c">// who wrote it: agent | cli | api | streamlit | user</span>
+      <span class="k">"ts"</span>: <span class="s">"2026-08-29T11:24:27+00:00"</span>,
+      <span class="k">"user_id"</span>: <span class="s">"demo_user"</span>,
+      <span class="k">"value"</span>: <span class="s">"Andres"</span>
+    },
+    {
+      <span class="k">"key"</span>: <span class="s">"response_style"</span>,
+      <span class="k">"op"</span>: <span class="s">"replace"</span>,
+      <span class="k">"source"</span>: <span class="s">"agent"</span>,
+      <span class="k">"ts"</span>: <span class="s">"2026-08-29T11:24:27+00:00"</span>,
+      <span class="k">"user_id"</span>: <span class="s">"demo_user"</span>,
+      <span class="k">"value"</span>: <span class="s">"concise bullet points"</span>
+    }
+  ],
+  <span class="k">"users"</span>: {
+    <span class="k">"demo_user"</span>: {                     <span class="c">// the user_id namespace</span>
+      <span class="k">"preferred_name"</span>: {
+        <span class="k">"confidence"</span>: <span class="n">0.95</span>,           <span class="c">// gate needs >= 0.70</span>
+        <span class="k">"kind"</span>: <span class="s">"preference"</span>,         <span class="c">// "preference" | "project_fact" — the only kinds allowed</span>
+        <span class="k">"source"</span>: <span class="s">"agent"</span>,
+        <span class="k">"updated_at"</span>: <span class="s">"2026-08-29T11:24:27+00:00"</span>,
+        <span class="k">"value"</span>: <span class="s">"Andres"</span>              <span class="c">// the remembered fact, short text</span>
+      },
+      <span class="k">"response_style"</span>: {
+        <span class="k">"confidence"</span>: <span class="n">0.9</span>,
+        <span class="k">"kind"</span>: <span class="s">"preference"</span>,
+        <span class="k">"source"</span>: <span class="s">"agent"</span>,
+        <span class="k">"updated_at"</span>: <span class="s">"2026-08-29T11:24:27+00:00"</span>,
+        <span class="k">"value"</span>: <span class="s">"concise bullet points"</span>
+      }
+    }
+  },
+  <span class="k">"version"</span>: <span class="n">1</span>                          <span class="c">// schema version of the file</span>
+}</pre>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>version</td><td>Schema version of the file, for future migrations.</td></tr>
+          <tr><td>users</td><td>Top-level namespace. <code>users[user_id][key]</code> → one record. Different users never collide.</td></tr>
+          <tr><td>record.value</td><td>The remembered fact, as short human-readable text. Never raw JSON or a tool dump.</td></tr>
+          <tr><td>record.kind</td><td><code>preference</code> (tone, name, format, timezone…) or <code>project_fact</code> (stack, account id, product). The gate rejects anything else.</td></tr>
+          <tr><td class="num">record.confidence</td><td>0–1. The write gate requires ≥ 0.70.</td></tr>
+          <tr><td>record.source</td><td>Which interface wrote it: <code>agent</code>, <code>cli</code>, <code>api</code>, <code>streamlit</code>, <code>user</code>.</td></tr>
+          <tr><td>record.updated_at</td><td>UTC ISO-8601 timestamp of the most recent write to this key.</td></tr>
+          <tr><td>audit</td><td>Append-only list of every write and delete (op, key, value, source, ts), capped at the last 500 — the paper trail.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="col"><p class="eyebrow">The one component the design hinges on</p><h2>The write gate, up close</h2>
+    <p>Every candidate — whether proposed by the agent, typed at the CLI, or POSTed to the API — must pass
+    <b>all</b> of these before <code>memory_replace()</code> is called.</p>
+    <ul class="rules">
+      <li><b>Kind is durable.</b> <code>kind ∈ {preference, project_fact}</code> — nothing else.</li>
+      <li><b>Key is a clean slug.</b> matches <code>^[a-z][a-z0-9_]{1,48}$</code>.</li>
+      <li><b>Value is short.</b> non-empty and ≤ 240 characters — longer is a dump, not a fact.</li>
+      <li><b>Confidence clears the bar.</b> <code>confidence ≥ 0.70</code>.</li>
+      <li class="no"><b>Not raw tool output.</b> rejected if it starts with <code>{</code> <code>[</code> <code>&lt;</code> or contains markers like <code>function_response</code>, <code>traceback</code>, <code>```json</code>.</li>
+      <li class="no"><b>Not task-local.</b> rejected on words like <code>today</code>, <code>currently</code>, <code>right now</code>, <code>this session</code>, <code>tomorrow</code>.</li>
+      <li class="no"><b>Not a question.</b> rejected if the value ends with <code>?</code>.</li>
+    </ul>
+    <p style="margin-top:1.3rem">And <code>filter_candidates(..., limit=3)</code> caps a single turn at <b>three</b> accepted
+    writes, so the store can't balloon one turn at a time.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col"><p class="eyebrow">From click to reply</p><h2>One request, end to end</h2>
+    <p>Two sessions with the same <code>user_id</code>. The first is a cold start — no file yet. The second is a
+    brand-new process that recalls what the first learned, <b>without the user restating it</b>.</p></div>
+
+    <div class="sessions">
+
+      <div class="session">
+        <header><b>Session&nbsp;1</b> cold start — the agent learns · <code>GOOGLE_API_KEY</code> set</header>
+        <div class="steps">
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>User action.</b> In the Streamlit demo, user <code>demo_user</code> sends:</p>
+            <span class="q say">"Hi, I'm Andres. Please always reply in concise bullet points. What plan is bob@example.com on?"</span>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>① LOAD.</b> <code>build_instruction()</code> calls <code>relevant_memory_block(store, "demo_user", msg)</code>.
+            <code>memory_list()</code> opens <code>data/memory_store.json</code> — it doesn't exist, so the store creates
+            <code>{"version":1,"users":{},"audit":[]}</code>. No memories → empty block. The agent instruction is just
+            the base support prompt. <code>memory_used = ""</code>.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>② MODEL TURN.</b> A fresh <code>InMemorySessionService</code> + <code>Runner</code> + session are created.
+            The ADK agent (<code>gemini-3.6-flash</code>) calls <code>lookup_invoice("bob@example.com")</code> →
+            <code>{plan: "Enterprise Annual", status: "overdue", …}</code> and replies:</p>
+            <p class="mini">- Bob is on the Enterprise Annual plan.
+- Invoice INV-2024-002 ($299.00) is currently overdue.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>③ REFLECT.</b> <code>propose_memory_writes(msg, reply)</code> asks Gemini for ≤3 durable facts. The tool
+            result is <em>not</em> echoed back verbatim. It returns:</p>
+            <p class="mini">preferred_name  = "Andres"                 kind=preference   conf=0.96
+response_style  = "concise bullet points"   kind=preference   conf=0.90
+open_invoice    = "INV-2024-002 is overdue" kind=project_fact conf=0.55</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>GATE.</b> <code>filter_candidates(cands, limit=3)</code>:</p>
+            <p><span class="tag pass">ACCEPT</span> &nbsp;<code>preferred_name</code> — kind ok, conf 0.96 ≥ 0.70, not a dump, not volatile.</p>
+            <p><span class="tag pass">ACCEPT</span> &nbsp;<code>response_style</code> — all checks pass.</p>
+            <p><span class="tag block">BLOCK</span> &nbsp;<code>open_invoice</code> — <span class="mono">confidence 0.55 below threshold 0.70</span> (and an invoice's status is time-bound anyway).</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>APPLY.</b> For each accepted candidate,
+            <code>store.memory_replace("demo_user", key, value, kind=…, confidence=…, source="agent")</code>:
+            read the JSON, add the record under <code>users.demo_user</code>, append to <code>audit</code>, write via
+            temp file + <code>os.replace</code>. The file now holds the two records shown above.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>Return.</b> <code>send()</code> returns
+            <code>{response, memory_used: "", accepted: [2], rejected: [1 + reason]}</code>. The UI shows the reply plus
+            which writes were kept and which were blocked.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="callout"><b>Between the two:</b> the process exits, or the user clicks <b>🆕 New session recall</b>, or
+      it's the next day. Nothing is kept in memory. The only trace of Session&nbsp;1 is
+      <code>data/memory_store.json</code>.</div>
+
+      <div class="session">
+        <header><b>Session&nbsp;2</b> new process — recall without restating</header>
+        <div class="steps">
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>User action.</b> A brand-new <code>MemoryAgentSession("demo_user", JsonMemoryStore())</code> — fresh
+            store handle, fresh ADK session, empty chat history. The user sends:</p>
+            <span class="q say">"Can you check jane@example.com's plan?"</span>
+            <p>They do <b>not</b> say "call me Andres" or "use bullet points" again.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>① LOAD.</b> <code>relevant_memory_block()</code> reads the file and gets both records. The message words
+            don't overlap the stored text, but both records are <code>kind == "preference"</code>, which gets a +1.0
+            relevance floor — so both are included. <code>memory_used</code> becomes:</p>
+            <p class="mini">Known facts about this user (from durable memory):
+- preferred_name: Andres
+- response_style: concise bullet points</p>
+            <p><code>build_instruction()</code> appends that block to the base prompt. The Streamlit demo prints it on screen.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>② MODEL TURN.</b> Fresh Runner/session. The model — now told the user is Andres and wants bullets —
+            calls <code>lookup_invoice("jane@example.com")</code> → <code>{plan: "Pro Monthly", status: "paid", …}</code>
+            and replies:</p>
+            <p class="mini">- Andres, jane@example.com is on the Pro Monthly plan.
+- Invoice INV-2024-001 ($99.00) is paid.</p>
+            <p>The name and the bullet format came from durable memory, not from anything typed this session.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>③ REFLECT + GATE.</b> <code>propose_memory_writes()</code> finds nothing new that's durable (any
+            "looked up jane's account" candidate is low-confidence and time-bound, so the gate blocks it).
+            <code>accepted = []</code>; the file is unchanged.</p>
+          </div></div>
+          <div class="step"><span class="step-n"></span><div>
+            <p><b>Return.</b> The user gets a personalised, correctly-formatted answer on the <em>first</em> message of a
+            session that began with an empty history. That is cross-session recall — the bar the assignment sets.</p>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="col center">
+    <p class="eyebrow">Checklist</p>
+    <h2>How this maps to the assignment</h2>
+    <ul class="plain">
+      <li><b>Durable store, survives restart</b> — <code>JsonMemoryStore</code> → one JSON file, atomic writes. <code>memory_cli.py prove</code> demonstrates it across two processes.</li>
+      <li><b>Cross-session recall</b> — Session 2 above; the Streamlit <b>New session recall</b> button; the API write-then-read after a Render restart.</li>
+      <li><b>Write gate</b> — <code>write_gate.py</code>: only <code>preference</code> / <code>project_fact</code>, no tool dumps, no task-local scratch, ≤ 3 per turn.</li>
+      <li><b>Wired into the agent loop</b> — load before the turn, propose ≤ 3 and gate after — <code>MemoryAgentSession.send()</code>.</li>
+      <li><b>Critical rules above the compaction line</b> — <code>CLAUDE.md</code> / <code>AGENTS.md</code>.</li>
+      <li><b>Streamlit recall demo</b> — two buttons; the new session drops all in-memory chat state and shows the retrieved memory on screen.</li>
+      <li><b>Public HTTPS deploy</b> — <code>memory_api.py</code> + <code>render.yaml</code> with a persistent disk.</li>
+    </ul>
+  </section>
+
+</div>

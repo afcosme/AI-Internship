@@ -1,0 +1,31 @@
+# Render Blueprint — deploys the Harmony Apartments TRACE eval Streamlit app.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# One-click: push this repo to GitHub, then in Render:
+#   New +  ->  Blueprint  ->  pick this repo  ->  Apply
+# Render reads this file from the repo root and provisions the service below.
+services:
+  - type: web
+    name: harmony-trace-evals
+    runtime: python
+    plan: free
+    # the app lives in a subdirectory of this monorepo
+    rootDir: ai-engineering-bootcamp-v2/Evals
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      streamlit run app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+      --server.enableCORS false
+      --server.enableXsrfProtection false
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.7"
+      # Optional — only needed to regenerate Fix A replies live from the deployed app.
+      # Without it, the app still runs and shows the committed cache/ results read-only.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
